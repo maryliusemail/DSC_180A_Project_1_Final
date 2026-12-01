@@ -1,0 +1,458 @@
+% !TEX TS-program = xelatex
+% Compile with XeLaTeX. This file includes its formatting and references.
+\documentclass[12pt,letterpaper]{article}
+\makeatletter
+
+
+
+
+\setlength{\footnotesep }{6.65\p@}
+\setlength{\skip\footins}{9\p@ \@plus 4\p@ \@minus 2\p@}
+\renewcommand{\footnoterule}{\kern-3\p@ \hrule width 12pc \kern 2.6\p@}
+\setcounter{footnote}{0}
+
+\setlength{\parindent}{\z@}
+\setlength{\parskip  }{5.5\p@}
+
+\setlength{\topsep       }{4\p@ \@plus 1\p@   \@minus 2\p@}
+\setlength{\partopsep    }{1\p@ \@plus 0.5\p@ \@minus 0.5\p@}
+\setlength{\itemsep      }{2\p@ \@plus 1\p@   \@minus 0.5\p@}
+\setlength{\parsep       }{2\p@ \@plus 1\p@   \@minus 0.5\p@}
+\setlength{\leftmargin   }{3pc}
+\setlength{\leftmargini  }{\leftmargin}
+\setlength{\leftmarginii }{2em}
+\setlength{\leftmarginiii}{1.5em}
+\setlength{\leftmarginiv }{1.0em}
+\setlength{\leftmarginv  }{0.5em}
+\def\@listi  {\leftmargin\leftmargini}
+\def\@listii {\leftmargin\leftmarginii
+              \labelwidth\leftmarginii
+              \advance\labelwidth-\labelsep
+              \topsep  2\p@ \@plus 1\p@    \@minus 0.5\p@
+              \parsep  1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+              \itemsep \parsep}
+\def\@listiii{\leftmargin\leftmarginiii
+              \labelwidth\leftmarginiii
+              \advance\labelwidth-\labelsep
+              \topsep    1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+              \parsep    \z@
+              \partopsep 0.5\p@ \@plus 0\p@ \@minus 0.5\p@
+              \itemsep \topsep}
+\def\@listiv {\leftmargin\leftmarginiv
+              \labelwidth\leftmarginiv
+              \advance\labelwidth-\labelsep}
+\def\@listv  {\leftmargin\leftmarginv
+              \labelwidth\leftmarginv
+              \advance\labelwidth-\labelsep}
+\def\@listvi {\leftmargin\leftmarginvi
+              \labelwidth\leftmarginvi
+              \advance\labelwidth-\labelsep}
+
+\providecommand{\maketitle}{}
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+    \renewcommand{\@makefnmark}{\hbox to \z@{$^{\@thefnmark}$\hss}}
+    \long\def\@makefntext##1{%
+      \parindent 1em\noindent
+      \hbox to 1.8em{\hss $\m@th ^{\@thefnmark}$}##1
+    }
+    \thispagestyle{empty}
+    \@maketitle
+    \@thanks
+  \endgroup
+  \let\maketitle\relax
+  \let\thanks\relax
+}
+
+\providecommand{\@maketitle}{}
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth
+    \linewidth\hsize
+    \vskip 0.1in
+    \centering
+    {\Large\bf \@title\par}
+      \def\And{%
+        \end{tabular}\hfil\linebreak[0]\hfil%
+        \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\ignorespaces%
+      }
+      \def\AND{%
+        \end{tabular}\hfil\linebreak[4]\hfil%
+        \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\ignorespaces%
+      }
+      \begin{tabular}[t]{c}\bf\rule{\z@}{24\p@}\@author\end{tabular}%
+    \vskip 0.3in \@minus 0.1in
+  }
+}
+
+\renewenvironment{abstract}%
+{%
+  \vskip 0.075in%
+  \centerline%
+  {\bf Abstract}%
+  \vspace{0.5ex}%
+  \begin{quote}%
+}
+{
+  \par%
+  \end{quote}%
+  \vskip 1ex%
+}
+
+\usepackage{setspace}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{amsmath}
+\usepackage[amsmath]{ntheorem}
+\usepackage{mathtools}
+\usepackage{verbatim}
+\usepackage{color}
+\definecolor{MyBrown}{rgb}{0.3,0,0}
+\definecolor{MyBlue}{rgb}{.2,.2,.8}
+\definecolor{MyRed}{rgb}{0.4,0,0.1}
+\definecolor{MyGreen}{rgb}{0,0.4,0}
+\definecolor{LightGrey}{rgb}{0.7,0.7,0.7}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{breaklinks=true}
+\hypersetup{%bookmarks = true,
+  bookmarksnumbered = true,
+  bookmarksopen = true,
+  bookmarksopenlevel = 2,
+  pdfpagemode = UseOutlines,
+  colorlinks = true,
+  linkcolor = MyRed,
+  citecolor = MyBlue,
+  filecolor = MyBrown,
+  urlcolor = MyGreen}
+\usepackage{lipsum}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem}
+
+\DeclareMathOperator*{\argmax}{arg\,max}
+\usepackage{array}
+\renewcommand{\vec}[1]{%
+  \if#1\relax\bm{#1}\else\mathbf{#1}\fi
+}
+
+\usepackage[para]{threeparttable}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{%
+  mode = math,
+  detect-all,
+  output-decimal-marker = {.},
+  group-separator = {,},
+}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{xmpmulti, multicol}
+
+\usepackage{floatrow}
+
+\usepackage{natbib}
+\setcitestyle{aysep={}}
+\setlength{\bibsep}{-.1pt} % Reduce space between bibliographies
+\DeclareTextCommandDefault{\nobreakspace}{\leavevmode\nobreak\ } % AER style nobreak
+\renewcommand\bibname{References}
+\providecommand{\makereference}{}
+\renewcommand{\makereference}{%
+    \phantomsection % Needed for the bibliography bookmark to point to the correct page
+    \addcontentsline{toc}{section}{\bibname}
+    \setstretch{1.1}
+    \Urlmuskip=0mu plus 1mu\relax % make bibliography tighter
+}
+
+
+\usepackage[no-math]{fontspec}
+
+
+\usepackage{float}
+\floatstyle{plaintop}
+\restylefloat{table}
+
+\usepackage{chngpage}
+
+
+
+
+\usepackage{lscape}
+
+\defaultfontfeatures{Ligatures=TeX, Mapping = tex-text}
+\usepackage[bitstream-charter]{mathdesign}
+\setmainfont{XCharter}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{texgyreheros-regular.otf}}
+\IfFontExistsTF{Fira Code}{\setmonofont[Scale=0.9]{Fira Code}}{\setmonofont[Scale=0.9,BoldFont=FiraMono-Bold.otf,ItalicFont=FiraMono-Oblique.otf]{FiraMono-Regular.otf}}
+
+
+\renewcommand{\P}{{\rm I\kern-.18em P}}
+\DeclareMathOperator{\E}{{\mathrm{I}\kern-.18em\mathrm{E}}}
+\DeclareMathOperator{\V}{{\mathrm{V}\kern-.755em\mathrm{V}}}
+\DeclareMathOperator{\Var}{\mathrm{Var}}
+\DeclareMathOperator{\Cov}{\mathrm{Cov}}
+\DeclareMathOperator{\indep}{\protect\mathpalette{\protect\independenT}{\perp}}
+\DeclareMathOperator{\nindep}{\not\protect\mathpalette{\protect\independenT}{\perp}}
+\def\independenT#1#2{\mathrel{\rlap{$#1#2$}\mkern2mu{#1#2}}}
+\DeclareMathOperator{\N}{\mathcal{N}}
+\DeclareMathOperator{\tD}{\tilde{D}}
+\DeclareMathOperator{\Alpha}{\bm{\alpha}}
+\DeclareMathOperator{\Beta}{\bm{\beta}}
+\DeclareMathOperator{\ts}{\tilde{s}}
+
+\usepackage{bm}
+
+\usepackage{paralist}
+\renewenvironment{itemize}[1]{\begin{compactitem}#1}{\end{compactitem}}
+\renewenvironment{enumerate}[1]{\begin{compactenum}#1}{\end{compactenum}}
+\renewenvironment{description}[0]{\begin{compactdesc}}{\end{compactdesc}}
+
+
+
+
+\newcommand{\footremember}[2]{%
+  \footnote{#2}
+  \newcounter{#1}
+  \setcounter{#1}{\value{footnote}}%
+}
+\newcommand{\footrecall}[1]{%
+  \footnotemark[\value{#1}]%
+}
+
+\usepackage[ruled,vlined]{algorithm2e}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+\providecommand{\maketoc}{}
+\renewcommand{\maketoc}{%
+    \etocsettocdepth{1}
+    \etocsettocstyle{\medskip}{\bigskip}
+    \newlength{\npageW}
+    \settowidth{\npageW}{9} % width of the page number box
+    \newlength{\subnumberW}
+    \settowidth{\subnumberW}{99.9}
+    \newcommand*{\DotsAndPage}
+    {\nobreak\leaders\hbox{\normalsize\hbox to 1.75ex {\hss.\hss}}% make dots
+      \hfill\nobreak\rlap{\makebox[\npageW]{\etocpage}}\par}
+    \etocsetstyle{section}
+    {}
+    {\normalfont\noindent}
+    {\hspace{0.5in}\llap{\makebox[\subnumberW][l]{\etocnumber}}\etocname\DotsAndPage}
+    {}
+    \localtableofcontents
+}
+
+\usepackage[toc,page,header]{appendix}
+\usepackage{etoc}
+\newcommand{\fakesection}[1]{%
+  \par\refstepcounter{section}% Increase section counter
+  \sectionmark{#1}% Add section mark (header)
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}% Add section to ToC
+}
+\newcommand{\fakesubsection}[1]{%
+  \par\refstepcounter{subsection}% Increase subsection counter
+  \subsectionmark{#1}% Add subsection mark (header)
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}% Add subsection to ToC
+}
+\providecommand{\makeappendix}{}
+\renewcommand{\makeappendix}{%
+    \renewcommand{\appendixpagename}{\centering \LARGE Appendices}
+    \pagenumbering{arabic}% resets `page` counter to 1
+    \renewcommand*{\thepage}{A\arabic{page}}
+    \appendix
+    \appendixpage
+    \renewcommand{\thefigure}{A~\arabic{figure}}
+    \setcounter{figure}{0}
+    \renewcommand{\thetable}{A~\arabic{table}}
+    \setcounter{table}{0}
+    \etocsettocdepth{2}
+    \etocsettocstyle{\medskip}{\bigskip}
+    \etocsetstyle{subsection}
+    {}
+    {\normalfont\noindent}
+    {\hspace{0.65in}\llap{\makebox[\subnumberW][l]{\etocnumber}}\etocname\DotsAndPage}
+    {}
+    \etocsetstyle{subsubsection}
+    {}
+    {\normalfont\footnotesize\addvspace{.5ex}\noindent\setlength{\leftskip}{1.5em}}
+    {\hspace{0.65in}\llap{\makebox[\subnumberW][l]{\etocnumber}}\etocname\DotsAndPage}
+    {}
+    \tocless\fakesection{}
+    \localtableofcontents
+}
+\makeatother
+\hypersetup{hidelinks, colorlinks=false}
+\setlength{\emergencystretch}{3em}
+
+\title{Mapping cis-eQTLs Across Human Autosomes and Comparing European and Yoruba Associations on Chromosome 22\\[0.4em]{\normalsize Project 1 Final}}
+
+\author{Ziyan Liu \\
+  {\tt zil117@ucsd.edu} \\\And
+  Tiffany Amariuta-Bartell (Mentor) \\
+  {\tt tamariutabartell@ucsd.edu} \\}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Differences in gene expression give us a way to study how genetic variation could influence biological traits. This report explores how many significant SNP--gene associations (eQTLs) and genes with at least one association (eGenes) can be identified across chromosomes 1--22, and whether SNP effects differ between European and Yoruba samples on chromosome 22.
+
+The analysis matches genotype data with gene expression measurements for 344 European individuals. For each gene, SNPs within the gene and 500 kilobases on either side of it are tested using linear regression, and to account for differences in genetic background, five principal components (PCs) calculated using all chromosomes except the one being tested are included. Across 9,725,866 SNP--gene association tests, Bonferroni correction identified 26,483 significant SNP--gene pairs, from which 1,676 eGenes were identified among 22,540 tested genes. When applying Bonferroni correction separately within each chromosome, which uses a less strict significance threshold, 35,660 significant SNP--gene pairs were identified along with 2,147 eGenes in total.
+
+The chromosome 22 population comparison includes 358 European and 87 Yoruba individuals with matching chromosome 22 genotype data and gene expression measurements. A SNP-by-population interaction tests whether associations differ between the two populations, while accounting for five PCs and using robust standard errors. The PCs use chromosome 22 markers outside each gene’s test window, providing limited adjustment for population structure. Bonferroni correction across 1,137,206 interaction tests identified 341 SNP--gene pairs involving 21 genes that had significantly different associations between the European and Yoruba populations.
+
+However, correlated SNPs might be reflecting the same underlying signal, and PC adjustments may not be able to remove all confounding factors. These findings can help identify genetic variants for further investigation, but do not prove that they cause changes in gene expression or affect the risks of diseases.
+\end{abstract}
+
+\begin{center}
+Code: \url{https://github.com/maryliusemail/DSC_180A_checkpoint}
+\end{center}
+\maketoc
+\clearpage
+\section{Introduction}
+
+This project aims to study if differences in people's DNA sequences are significantly associated with differences in their gene expression and answer the question of whether carrying a particular single-nucleotide polymorphism (SNP) allele predicts higher or lower expression of nearby genes. A significant SNP--gene association is called an expression quantitative trait locus (eQTL), and a gene with at least one of those significant associations is called an eGene. By mapping these together, we can identify the genetic variants that could contribute to differences in gene expression. The central questions this project aims to address are how many significant SNP--gene pairs and eGenes can be identified across chromosomes 1--22 and whether SNP--gene associations differ between European and Yoruba individuals on chromosome 22. Studying SNP--gene associations across different populations can help us understand whether the relationship between genetic variants and gene activity can be applied to a broader range of populations.
+
+This project was inspired by many previous research papers on gene expression and population structure. \citet{lappalainen2013} used genome and RNA sequencing data from 462 individuals across five different populations in the GEUVADIS study. They aimed to understand how genetic variation relates to both the amount of RNA a gene produces and the different RNA transcripts it produces. The researchers measured gene expression in lymphoblastoid cell lines and compared it with genotype data from the same individuals to study the association between genetic variants and gene activities.
+
+Using both the gene expression levels and the transcript structures, they found 3,773 genes with gene-level eQTLs and 7,825 with exon-level eQTLs at a false discovery rate of 5\%. They found that levels of expression and transcript structure were often associated with different genetic variants, which suggests that these aspects may be regulated in different ways. They examined regulatory variation near regions associated with disease to investigate possible biological explanations for those associations \citep{lappalainen2013}. These findings of widespread genetic associations with gene regulation set the foundation for this project. Building on their gene-level analysis, the current work maps nearby SNP--gene associations across chromosomes 1--22 and compares European and Yoruba samples on chromosome 22.
+
+The \citet{gtex2020} expanded on this topic by exploring 15,201 RNA-sequencing samples from 838 donors across 49 tissue and cell-line types. The study showed how genetic associations with expression can be shared across different tissues and can depend on tissue context. It also looked at differences in eQTL effects between individuals with European and African ancestry, using filters to reduce the chance that the observed differences were due to correlations between nearby SNPs or other artifacts. This paper provided relevant background for eQTL discovery and the interpretation of results for population differences.
+
+\citet{nathan2022} studied gene regulation using around 500,000 individual memory T cells from 259 Peruvian individuals. They discovered that approximately one third of the 6,511 cis-eQTLs found had effects that varied depending on what activities they were carrying out or the cells' functional states. This demonstrated that the association between genetic variation and gene expression can be different even among cells of the same type. It showed that these differences can be missed when expression is measured across groups of cells rather than individual cells.
+
+\citet{price2006} addressed the statistical challenge of how ancestry differences can cause misleading genetic associations. They used a PCA-based method to account for population structure in genome-wide association studies. Their work provided the statistical reason for including genotype PCs to account for differences in genetic background in the current analysis.
+
+\citet{martin2019} explored the importance of population representation. They showed how available polygenic risk scores were significantly more accurate for individuals with European ancestry compared to other groups, which reflected the predominance of European ancestry participants in genetic studies. Their findings motivated the examination of how well genetic results generalize across populations.
+
+\section{Materials and Methods}
+\subsection{Data}\label{relevant-data}
+
+The project combines four data sources: European genotypes, GEUVADIS expression measurements, gene annotations, and additional chromosome 22 genotypes with population labels for the EUR--YRI comparison.
+
+The European genotype dataset from the Broad Institute's FUSION LDREF archive \citep{fusionldref} contains PLINK BED, BIM, and FAM files for chromosomes 1--22. The BED files contain the individuals' genotypes, BIM files describe the locations of the variants, and the FAM files contain sample identifiers and individual-level information \citep{plinkformats}. The dataset includes 489 individuals, of whom 344 have matching sample IDs in the gene expression dataset and are used in the autosomal analysis.
+
+The GEUVADIS expression dataset contains 23,722 gene records and measurements for 462 individuals. Gene expression was measured in lymphoblastoid cell lines and the findings describe gene expression in this cell-line system \citep{lappalainen2013}. The analysis uses these expression values and matches gene identifiers to autosomal annotations. After matching, 22,721 genes are considered, of which 22,540 contribute at least one valid SNP--gene test.
+
+The gene annotation data identify where each gene starts and ends on GRCh37, which is a version of the human reference genome. The gene locations for chromosomes 1--21 come from GENCODE release 12 \citep{gencode12} and for chromosome 22, they come from Ensembl, along with 11 additional gene records taken from GENCODE release 12 \citep{ensembl37,gencode12}. These locations are used in selecting SNPs inside each gene and within 500 kilobases on either side.
+
+Lastly, the population comparison uses only chromosome 22 genotype data from the 1000 Genomes Phase 3 VCF file and a dataset that links sample IDs to population labels. The Phase 3 file includes 2,504 individuals across 26 populations \citep{genomes2015} and matching the genotype and expression sample IDs gives us 358 European and 87 Yoruba individuals. The European group is made up of 89 Utah residents with Northern and Western European ancestry (CEU), 92 Finnish individuals from Finland (FIN), 86 British individuals from England and Scotland (GBR), and 91 Toscani individuals from Italy (TSI). The Yoruba group includes only individuals from Ibadan, Nigeria (YRI). After filtering, there are 65,266 SNPs with two possible alleles. Each SNP has a minor allele frequency of at least 5\% in both populations.
+
+
+\subsection{cis-eQTL analysis}
+For each gene, SNPs inside the gene and within 500 kilobases on either side were tested using linear regression:
+\[
+Y_i = \beta_0 + \beta_{\mathrm{SNP}}G_i + \sum_{k=1}^{5}\gamma_k\mathrm{PC}_{ik} + \epsilon_i.
+\]
+Here, $Y_i$ is the supplied gene expression measurement and $G_i$ is the number of copies of the counted allele (0, 1, or 2). Genotype and expression samples were aligned by ID. Only A/C/G/T SNPs were retained, and samples with missing values were excluded separately for each SNP--gene test. Pairs without enough samples or variation to fit the model were skipped.
+
+Five genotype PCs were included to account for population structure. These were calculated from frequency-standardized markers pruned for linkage disequilibrium (LD) on all autosomes except the chromosome being tested. PCA markers had a minor allele frequency of at least 5\%, no missing genotypes, and unique SNP IDs. LD pruning used a window of 200 variants, a step of 50 variants, and an $r^2$ threshold of 0.2.
+
+Two-sided t-tests were used to test the SNP coefficient. Bonferroni correction used a cutoff of $0.05/M$, where $M$ was either the number of valid tests across chromosomes 1--22 or the number within each chromosome. A gene was counted as an eGene if at least one SNP passed the corresponding cutoff.
+
+\subsection{European--Yoruba comparison}
+The chromosome 22 comparison used the same gene windows and a model with a SNP-by-population interaction:
+\[
+Y_i = \beta_0 + \beta_G G_i + \beta_P P_i + \beta_{GP}G_iP_i
+      + \sum_{k=1}^{5}\gamma_k\mathrm{PC}_{ik} + \epsilon_i.
+\]
+$P_i$ equals 0 for European samples and 1 for Yoruba samples. The interaction coefficient $\beta_{GP}$ measures the difference in SNP effects between populations. This directly tests whether effects differ, rather than whether a SNP is significant in only one group.
+
+Five joint genotype PCs were calculated from LD-pruned chromosome 22 markers, leaving out each gene's test window. Pruning used the same settings as above. PCs were centered within each population and scaled before fitting the model. Two-sided Wald tests used HC3 robust standard errors and a normal approximation. Bonferroni correction was applied across all valid interaction tests.
+
+The analysis was implemented in Python using NumPy, pandas, and SciPy, with PLINK 2 for genotype export and LD pruning. Selected regression and interaction results were checked against direct least-squares calculations. The notebook, input data, and saved results are available in the linked repository.
+
+\section{Results}
+\subsection{Significant SNP--gene pairs and eGenes}
+Across 9,725,866 SNP--gene association tests, Bonferroni correction identified 26,483 significant SNP--gene pairs, from which 1,676 eGenes were identified among 22,540 tested genes (Table~\ref{tab:results}). The cutoff across all chromosomes was $5.14\times10^{-9}$. When applying Bonferroni correction separately within each chromosome, 35,660 significant pairs and 2,147 eGenes were identified. The higher counts reflect the less strict per-chromosome thresholds.
+
+\begin{table}[H]
+\centering
+\caption{Significant associations after Bonferroni correction.}
+\label{tab:results}
+\begin{tabular}{lrr}
+\toprule
+Analysis & Significant pairs & Genes involved \\
+\midrule
+Autosomes, scan-wide correction & 26,483 & 1,676 \\
+Autosomes, per-chromosome correction & 35,660 & 2,147 \\
+Chromosome 22 population interactions & 341 & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+Figure~\ref{fig:egenes} shows the percentage of tested genes with a significant eQTL on each chromosome, using the same scan-wide cutoff. The overall percentage was 7.44\%; differences between chromosomes are descriptive and were not separately tested.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/egenes_by_chromosome.pdf}
+\caption{Percentage of tested genes with at least one eQTL passing scan-wide Bonferroni correction ($p\leq5.14\times10^{-9}$). Each chromosome's denominator is its number of tested genes. The dashed line shows the overall percentage: 1,676 of 22,540 genes (7.44\%).}
+\label{fig:egenes}
+\end{figure}
+
+\subsection{Differences between populations}
+Bonferroni correction across 1,137,206 interaction tests identified 341 SNP--gene pairs involving 21 genes with significantly different associations between European and Yoruba samples. The interaction cutoff was $4.40\times10^{-8}$. These counts describe differences in fitted effects; correlated SNPs may reflect the same underlying signal.
+
+
+
+Figure~\ref{fig:population} illustrates the strongest observed interaction, for \textit{TTC38} at chromosome 22 position 46,704,243 (C/T). The PC-adjusted effect per C allele was 1.04 expression units in European samples and $-4.49$ in Yoruba samples, with an interaction $p$-value of $7.30\times10^{-39}$. This pair was selected by its smallest interaction $p$-value, so it is an example of the observed results rather than an independent validation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/population_expression_example.pdf}
+\caption{Supplied normalized \textit{TTC38} expression by C-allele dosage at variant 22:46704243:C:T, for 358 European (EUR) and 87 Yoruba (YRI) samples. Points are offset and jittered horizontally for visibility. Lines are unadjusted within-population linear fits; the interaction $p$-value comes from the PC-adjusted model with HC3 standard errors. Correlation between nearby SNPs and residual confounding limit causal interpretation.}
+\label{fig:population}
+\end{figure}
+
+\section{Discussion}
+The results show that nearby genetic variation is associated with gene expression for many genes in this dataset. This supports the broad finding of widespread regulatory associations in \citet{lappalainen2013}. However, the 1,676 scan-wide eGenes found here cannot be directly compared with their 3,773 gene-level eQTL genes. The present analysis used 344 European samples, a different genotype panel, and Bonferroni correction rather than a 5\% false discovery rate. Differences in gene coverage, filtering, and covariate adjustment also limit a direct replication of their counts.
+
+The chromosome 22 interactions suggest that some SNP--gene associations differ between European and Yoruba samples. The interaction test accounts for uncertainty in both groups, but the smaller Yoruba sample limits precision. Differences in linkage disequilibrium can also make a SNP's fitted effect differ between populations without showing that the underlying causal effect differs.
+
+These findings describe gene expression in lymphoblastoid cell lines and may not generalize to other tissues. The analysis adjusted for genotype PCs but did not explicitly model relatedness, expression-derived factors, or technical covariates. PCs for the population comparison came only from chromosome 22, providing limited adjustment for population structure. Correlated SNPs might reflect the same underlying signal, and PC adjustments may not remove all confounding factors. These associations do not prove that variants cause changes in expression or affect disease risk.
+
+Future work could use genome-wide PCs for the population comparison, additional expression and technical covariates, and a larger, more balanced sample. Fine-mapping could help separate correlated variants, while comparison with GWAS results could examine possible links to disease. These would extend the current analysis rather than conclusions already established by it.
+
+\section{Conclusion}
+The analysis identified 26,483 significant SNP--gene pairs and 1,676 eGenes under scan-wide correction. On chromosome 22, 341 pairs involving 21 genes showed significant population interactions. These findings can help identify genetic variants for further investigation, but do not establish causal effects on gene expression or disease.
+
+\clearpage
+\makereference
+\begin{thebibliography}{xxx}
+
+\harvarditem[{1000 Genomes Project Consortium}]{{1000 Genomes Project Consortium}}{2015}{genomes2015}
+\textbf{1000 Genomes Project Consortium.} 2015. ``A global reference for human genetic variation.'' \textit{Nature} 526: 68--74. \href{https://doi.org/10.1038/nature15393}{doi:10.1038/nature15393}. \href{https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/}{Phase 3 data and population metadata}.
+
+\harvarditem[{Broad Institute}]{{Broad Institute}}{n.d.}{fusionldref}
+\textbf{Broad Institute.} n.d. ``FUSION LDREF genotype archive.'' \url{https://data.broadinstitute.org/alkesgroup/FUSION/LDREF.tar.bz2}.
+
+\harvarditem[{Ensembl}]{{Ensembl}}{n.d.}{ensembl37}
+\textbf{Ensembl.} n.d. ``GRCh37 REST API.'' \url{https://grch37.rest.ensembl.org/}.
+
+\harvarditem[{GENCODE}]{{GENCODE}}{n.d.}{gencode12}
+\textbf{GENCODE.} n.d. ``Human release 12 (GRCh37).'' \url{https://www.gencodegenes.org/human/release_12.html}.
+
+\harvarditem[{GTEx Consortium}]{{GTEx Consortium}}{2020}{gtex2020}
+\textbf{GTEx Consortium.} 2020. ``The GTEx Consortium atlas of genetic regulatory effects across human tissues.'' \textit{Science} 369: 1318--1330. \href{https://doi.org/10.1126/science.aaz1776}{doi:10.1126/science.aaz1776}.
+
+\harvarditem[Lappalainen et~al.]{Lappalainen, Sammeth, Friedl{\"a}nder et~al.}{2013}{lappalainen2013}
+\textbf{Lappalainen, Tuuli, Michael Sammeth, Marc R. Friedl{\"a}nder, et~al.} 2013. ``Transcriptome and genome sequencing uncovers functional variation in humans.'' \textit{Nature} 501: 506--511. \href{https://doi.org/10.1038/nature12531}{doi:10.1038/nature12531}.
+
+\harvarditem[Martin et~al.]{Martin, Kanai, Kamatani, Okada, Neale and Daly}{2019}{martin2019}
+\textbf{Martin, Alicia R., Masahiro Kanai, Yoichiro Kamatani, Yukinori Okada, Benjamin M. Neale, and Mark J. Daly.} 2019. ``Clinical use of current polygenic risk scores may exacerbate health disparities.'' \textit{Nature Genetics} 51: 584--591. \href{https://doi.org/10.1038/s41588-019-0379-x}{doi:10.1038/s41588-019-0379-x}.
+
+\harvarditem[Nathan et~al.]{Nathan, Asgari, Ishigaki et~al.}{2022}{nathan2022}
+\textbf{Nathan, Aparna, Samira Asgari, Kazuyoshi Ishigaki, et~al.} 2022. ``Single-cell eQTL models reveal dynamic T cell state dependence of disease loci.'' \textit{Nature} 606: 120--128. \href{https://doi.org/10.1038/s41586-022-04713-1}{doi:10.1038/s41586-022-04713-1}.
+
+\harvarditem[{PLINK}]{{PLINK}}{n.d.}{plinkformats}
+\textbf{PLINK.} n.d. ``PLINK 2.0 file format reference.'' \url{https://www.cog-genomics.org/plink/2.0/formats}.
+
+\harvarditem[Price et~al.]{Price, Patterson, Plenge, Weinblatt, Shadick and Reich}{2006}{price2006}
+\textbf{Price, Alkes L., Nick J. Patterson, Robert M. Plenge, Michael E. Weinblatt, Nancy A. Shadick, and David Reich.} 2006. ``Principal components analysis corrects for stratification in genome-wide association studies.'' \textit{Nature Genetics} 38: 904--909. \href{https://doi.org/10.1038/ng1847}{doi:10.1038/ng1847}.
+
+\end{thebibliography}
+
+\end{document}
