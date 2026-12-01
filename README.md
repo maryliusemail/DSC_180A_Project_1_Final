@@ -37,3 +37,5 @@ Open the notebook and choose Run All Cells.
 The results appear in the notebook as tables or words, and also can be seen in  `results/`. If you rerun, it will replace the past results.
 
 Report: `Report/project_1_final_report.pdf`. Figure code is at the end of the notebook.
+
+*Codex was used to help me stay organized with the code, understand the structure and meaning in the datasets, and write assert statements for debugging and data validation. I was responsible for defining the research questions, selecting the statistical methods, writing and reviewing the code, interpreting the results, and drawing the conclusions.
