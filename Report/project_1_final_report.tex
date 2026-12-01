@@ -361,7 +361,7 @@ Y_{i} = \beta_{0} + \beta_{G}G_{i} + \beta_{P}P_{i} + \beta_{GP}G_{i}P_{i} + \su
 
 I assigned \(P_{i}\) a value of 0 for European samples and 1 for Yoruba samples and the interaction coefficient \(\beta_{GP}\) is used to define the difference in SNP effects between the two populations. This could be used to test whether the effects differ between them and not just if a SNP is statistically significant in population.
 
-Additionally, five principal components or PCs were calculated to account for the differences in genetic backgrounds from markers on chromosome 22, also removing highly correlated genetic marks using LD pruning. These are done with the exclusion of markers from within each gene's testing windows, preventing them from influencing the results. The PCs were then centered within each population and scale to fit the model. A Bonferroni correction was applied across all the interaction tests to reduce the possibilities of false positives.
+Additionally, five principal components or PCs were calculated to account for the differences in genetic backgrounds from markers on chromosome 22, also removing highly correlated genetic marks using LD pruning. These are done with the exclusion of markers from within each gene's testing windows, preventing them from influencing the results. The PCs were then centered within each population and scale to fit the model. Interaction tests used HC3 robust standard errors and a normal approximation. A Bonferroni correction was applied across all the interaction tests to reduce the possibilities of false positives.
 
 This analysis was implemented in Python using tools like NumPy, pandas, and SciPy, with PLINK 2 for genotype export and LD pruning.
 
@@ -397,20 +397,20 @@ Figure~1 shows the percentage of tested genes with a significant eQTL on each ch
 
 \subsection{Differences between populations}\label{differences-between-populations}
 
-Bonferroni correction across all 1,137,206 interaction tests identified 341 SNP--gene pairs involving 21 genes that had significantly different associations between samples from the European and Yoruba populations. The interaction cutoff was \(4.40 \times 10^{- 8}\).
+In total, Bonferroni correction across all 1,137,206 interaction tests identified 341 SNP--gene pairs involving 21 genes that had significantly different associations between samples from the European and Yoruba populations. This was only from chromosome 22 and the interaction cutoff was $4.40\times10^{-8}$.
 
-Figure~2 illustrates the strongest observed interaction, for the \emph{TTC38} gene at chromosome 22 position 46,704,243 (C/T). The PC-adjusted effect per C allele was 1.04 expression units in European samples and \(- 4.49\) in Yoruba samples, with a highly significant interaction \(p\)-value of \(7.30 \times 10^{- 39}\). This pair was selected by its due to the small interaction \(p\)-value, so it is an example of the observed results and not an independent validation.
+Figure~2 illustrates the strongest observed interaction, for the \emph{TTC38} gene at chromosome 22 position 46,704,243 (C/T). The PC adjusted effect per C allele was 1.04 expression units in European samples compared to a $-4.49$ in Yoruba samples, with a highly significant interaction p-value of $7.30\times10^{-39}$.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/population_expression_example.pdf}
-\caption{Supplied normalized TTC38 expression by C-allele dosage at variant 22:46704243:C:T, for 358 European (EUR) and 87 Yoruba (YRI) samples. Points are offset and jittered horizontally for visibility. Lines are unadjusted within-population linear fits; the interaction \(p\)-value comes from the PC-adjusted model with HC3 standard errors.}
+\caption{Supplied normalized TTC38 expression by C-allele dosage at variant 22:46704243:C:T, for 358 European and 87 Yoruba samples. Points are offset and jittered horizontally for visibility. Lines are unadjusted within-population linear fits and the interaction p-value comes from the PC-adjusted model with HC3 standard errors.}
 \label{fig:population}
 \end{figure}
 
 \section{Discussion}\label{discussion}
 
-The results stated above show that overall, nearby genetic variation is associated with gene expression for many genes from the dataset. This supports and connects to the finding of widespread regulatory associations in Lappalainen et al. paper (2013). Building on this, the current analysis used 344 European samples, a different genotype panel, and Bonferroni correction to control a 5\% family-wise error rate.
+The results stated above show that overall, nearby genetic variation is associated with gene expression for many genes from the dataset. This supports and connects to the finding of widespread regulatory associations in Lappalainen et al. paper (2013). Building on this, the current analysis used 344 European samples, a different genotype panel, and Bonferroni correction to control a 5\% family-wise error rate. Differences in sample size, genotype coverage, and significance thresholds may explain why fewer eGenes were identified than in Lappalainen et al. (2013).
 
 The interactions we saw from chromosome 22 indicated that there are some SNP--gene associations that differ between the European and Yoruba population samples. The interaction test attempts to account for uncertainty in both groups, but the smaller Yoruba sample limits accuracy. Linkage disequilibrium differences can also make the SNP's effect differ between populations without showing anything on how the underlying causal effect differs.
 
