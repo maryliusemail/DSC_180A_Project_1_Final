@@ -5,3 +5,4 @@ __pycache__/
 results/**/work/
 results/.ipython/
 results/**/*.log
+Report/
